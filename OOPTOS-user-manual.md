@@ -241,7 +241,7 @@ $ oopt opt Opt1 modulation-type DP_16QAM
 $ oopt commit
 ```
 
-For the complete oopt command see [oopt user manual|oopt user manual]
+For the complete oopt command see [[oopt user manual|oopt user manual]]
 
 ### TIPs
 
