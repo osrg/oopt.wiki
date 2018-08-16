@@ -222,7 +222,7 @@ After the state goes to `STATE_READY`, check `sync_error` field is `false` and `
 
 If this is not the case, the link is not properly working.
 There are many possible reasons for this including the physical optical link status.
-See [here]() for details.
+See [here](https://github.com/osrg/oopt/wiki/OOPTOS-user-manual#--link-is-not-synced-or-not-error-free--post-fec-ber-is-not-0-) for details.
 
 ### TIPs
 
