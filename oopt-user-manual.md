@@ -15,7 +15,7 @@ This command fails if the system is already initialized. To force the initializa
 ### oopt reboot
 
 `reboot` command reboots the OOPTOS system (not OS). Internally it reboots OOPTOS containers with
-existing configurations. This command doesn't touch to the configuration. To clear all the changes you made,
+existing configurations. This command doesn't touch existing configuration. To clear all the changes you made,
 use `oopt init -f`.
 
 ### oopt stop
