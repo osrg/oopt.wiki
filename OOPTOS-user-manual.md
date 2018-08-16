@@ -324,6 +324,24 @@ Following may solve the issue.
 2. unplug and plug in the optical fiber
 3. toggle PRBS or LOSI setting
 
+#### - useful commands for debugging
+
+- `kubectl logs transyncd -f`
+  - show log of transyncd. adding `-f` will stream the log (blocking)
+  - see [here](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#logs) for more details 
+
+- `kubectl logs sonic syncd -f`
+  - show log of [syncd](https://github.com/Azure/sonic-sairedis/tree/master/syncd)
+  - you can see Ethernet port link up and down message by seeing this log
+
+- `client_port_table_dump`, `client_flowtable_dump`, `client_grouptable_dump`
+  - these are utility commands of OF-DPA
+  - these commands dump internal table contents of Ethernet ASIC
+
+- `docker ps`, `docker images`
+  - show what kind of containers are running in the system
+  - see [here](https://docs.docker.com/engine/reference/commandline/ps/) for more details
+
 #### - `jq`
 
 The output of oopt is formatted in the sequence of json.
