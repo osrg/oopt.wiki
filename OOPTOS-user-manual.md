@@ -16,7 +16,7 @@ Refer to [ONIE user guide]( https://opencomputeproject.github.io/onie/user-guide
 
 ### login info
 
-After successful installation, OOPTOS will be booted automatically and login prompt will be shown. Use following account to log in.
+After successful installation, OOPTOS will be booted automatically and login prompt will be shown. Use the following account to log in.
 
 user : root
 password : x1
@@ -26,7 +26,7 @@ password : x1
 You need to assign IP address to ma1 interface and set default gateway.
 The internet connection is not mandatory.
 
-Also, you need to set correct time to make TLS work properly. Setting up NTP is also recommended.
+Also, you need to set the correct time to make TLS work properly. Setting up NTP is also recommended.
 
 ```
 $ date -s ‘Aug 15 19:00 2018’
@@ -40,11 +40,11 @@ minikube is a tool to run single node Kubernetes.
 $ systemctl start minikube
 ```
 
-note: if starting minikube fails, you can use systemctl and journalctl to debug
+note: if starting minikube fails, you can use `systemctl` and `journalctl` command to debug. Most of the case, the reason of failure is IP address and time setting.
 
-Kubernetes(k8s) is container orchestration system. Most of the key components of OOPTOS runs in a container, and its life cycle is managed by k8s.
+Kubernetes(k8s) is container orchestration system. Most of the key components of OOPTOS runs in a container, and its lifecycle is managed by k8s.
 
-k8s can be configured by kubectl cli. You can check k8s is properly running by
+k8s can be configured by kubectl command. You can check k8s is properly running by
 
 ```
 $ kubectl get node
@@ -61,7 +61,7 @@ $ systemctl start oopt
 ```
 
 This will boot up key components of OOPTOS.
-You can check what are booted by
+You can check what is booted by
 
 ```
 $ kubectl get pods
@@ -79,7 +79,7 @@ transyncd pod is running transyncd agent to manage transport devices
 
 Now, you are ready to use OOPTOS. 
 
-You don’t need to explicitly shutdown the system before powering off. You can just power off the switch after executing
+You don’t need to explicitly shut down the system before powering off. You can just power off the switch after executing
 
 ```
 $ shutdown -h now
