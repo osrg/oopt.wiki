@@ -11,15 +11,14 @@ The ultimate goal of OOPTOS is to get merged into SONiC. After this get achieved
 
 ### Installation
 
-OOPTOS can be installed via [ONIE](http://onie.org/)
+OOPTOS can be installed via [ONIE](http://onie.org/).
 Refer to [ONIE user guide]( https://opencomputeproject.github.io/onie/user-guide/index.html ) how to use ONIE to install NOS.
 
 ### login info
 
 After successful installation, OOPTOS will be booted automatically and login prompt will be shown. Use the following account to log in.
 
-user : root
-password : x1
+user : root, password : x1
 
 ### setup the system
 
@@ -32,7 +31,8 @@ Also, you need to set the correct time to make TLS work properly. Setting up NTP
 $ date -s ‘Aug 15 19:00 2018’
 ```
 
-note: that ‘date’ command uses UTC by default. 
+> note: that ‘date’ command uses UTC by default. 
+
 After setting IP address and time, we will start [minikube](https://github.com/kubernetes/minikube).
 minikube is a tool to run single node Kubernetes.
 
