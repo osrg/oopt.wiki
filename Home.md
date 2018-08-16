@@ -1,1 +1,4 @@
-Welcome to the oopt wiki!
+## Contents
+
+- [[OOPTOS user manual]]
+- [[oopt user manual]]
