@@ -40,7 +40,7 @@ minikube is a tool to run single node Kubernetes.
 $ systemctl start minikube
 ```
 
-note: if starting minikube fails, you can use `systemctl` and `journalctl` command to debug. Most of the case, the reason of failure is IP address and time setting.
+> note: if starting minikube fails, you can use `systemctl` and `journalctl` command to debug. Most of the case, the reason of failure is IP address and time setting.
 
 Kubernetes(k8s) is container orchestration system. Most of the key components of OOPTOS runs in a container, and its lifecycle is managed by k8s.
 
@@ -52,7 +52,7 @@ NAME       STATUS    ROLES     AGE       VERSION
 minikube   Ready     master        16d       v1.11.0
 ```
 
-note: refer to https://kubernetes.io/docs/reference/kubectl/overview/ for kubectl details
+> note: refer to https://kubernetes.io/docs/reference/kubectl/overview/ for kubectl details
 
 After you check k8s is running, start OOPTOS system by
 
@@ -66,16 +66,16 @@ You can check what is booted by
 ```
 $ kubectl get pods
 NAME        READY     STATUS    RESTARTS   AGE
-ofdpa         1/1             Running    0                    1m
-redis          1/1             Running    0                    1m
-sonic          7/7            Running    0                     1m
-transyncd   1/1            Running    0                     1m
+ofdpa       1/1       Running   0          1m
+redis       1/1       Running   0          1m
+sonic       7/7       Running   0          1m
+transyncd   1/1       Running   0          1m
 ```
 
-note: ofdpa pod is running [OF-DPA]( https://github.com/Broadcom-Switch/of-dpa ) agent to manage Broadcom ASIC,
-sonic pod is running SONiC agents,
-redis pod is running [Redis](https://redis.io/) database,
-transyncd pod is running transyncd agent to manage transport devices
+> note: ofdpa pod is running [OF-DPA]( https://github.com/Broadcom-Switch/of-dpa ) agent to manage Broadcom ASIC,
+> sonic pod is running SONiC agents,
+> redis pod is running [Redis](https://redis.io/) database,
+> transyncd pod is running transyncd agent to manage transport devices
 
 Now, you are ready to use OOPTOS. 
 
