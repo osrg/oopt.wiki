@@ -1,4 +1,4 @@
-### 1. save original transyncd container image as `transyncd:origin`
+#### 1. save original transyncd container image as `transyncd:origin`
 
 You can skip this step if you already have `transyncd:origin`.
 
@@ -13,14 +13,14 @@ transyncd                                     latest              0b4528f6ce7a  
 transyncd                                     origin              0b4528f6ce7a        39 hours ago        138MB
 ```
 
-### 2. prepare `Dockerfile` with the follwing contents to build container image with updated libaco.so
+#### 2. prepare `Dockerfile` with the follwing contents to build container image with updated libaco.so
 
 ```dockerfile
 FROM transyncd:origin
 COPY libaco-oclaro.so /lib/x86-64-linux-gnu/
 ```
 
-### 3. put the updated libaco.so in the same directory as `Dockerfile`
+#### 3. put the updated libaco.so in the same directory as `Dockerfile`
 
 ```
 $ ls
@@ -30,7 +30,7 @@ FROM transyncd:origin
 COPY libaco-oclaro.so /lib/x86-64-linux-gnu/
 ```
 
-### 4. run docker build
+#### 4. run docker build
 
 ```
 $ docker build -t transyncd .
@@ -38,7 +38,7 @@ $ docker build -t transyncd .
 
 > note: don't forget last `.` in docker build command
 
-### 5. reboot OOPTOS system
+#### 5. reboot OOPTOS system
 
 ```
 $ oopt reboot
