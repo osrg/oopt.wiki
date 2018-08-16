@@ -30,7 +30,7 @@ To get more detailed information, use `kubectl` instead.
 
 ## configuration system commands
 
-`commit`, `diff`, `dump` are configuration system commands. `oopt` is using [git](https://git-scm.com/) internally to manage the configuration history. Every configuration changes which are done by [configuration commands]() are staged and not reflected into the hardware until `commit` command is executed.
+`commit`, `diff`, `dump` are configuration system commands. `oopt` is using [git](https://git-scm.com/) internally to manage the configuration history. Every configuration changes which are done by [configuration commands](https://github.com/osrg/oopt/wiki/oopt-user-manual#configuration-commands) are staged and not reflected into the hardware until `commit` command is executed.
 
 ### oopt commit
 
