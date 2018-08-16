@@ -52,8 +52,11 @@ Reading [system configuration](https://github.com/osrg/oopt/wiki/OOPTOS-user-man
 
 Executing a configuration command without any argument dumps the list of the current running configuration.
 Passing a name as the 1st argument dumps the current running configuration for it.
+Adding configuration arguments after the name configures the specific component.
 
 For example,
+
+running `optical-module` command without any argument.
 
 ```
 $ oopt optical-module
@@ -105,6 +108,11 @@ $ oopt optical-module
    },
    "name": "Opt7"
 }
+```
+
+passing a name as 1st argument.
+
+```
 $ oopt optical-module Opt1
 {
    "config": {
@@ -113,3 +121,27 @@ $ oopt optical-module Opt1
    "name": "Opt1"
 }
 ```
+
+adding configuration arguments.
+
+```
+$ oopt optical-module Opt1 modulation-type DP_16QAM
+```
+
+### oopt optical-module
+
+- `oopt optical-module <name> state`
+- `oopt optical-module <name> frequency`
+  - `oopt optical-module <name> frequency channel <channel number>`
+  - `oopt optical-module <name> frequency grid [GRID_50GHZ|GRID_33GHZ|GRID_25GHZ|GRID_100GHZ]`
+- `oopt optical-module <name> modulation-type [DP_QPSK|DP_16QAM]`
+- `oopt optical-module <name> prbs [on|off]`
+- `oopt optical-module <name> losi [on|off]`
+- `oopt optical-module <name> enable`
+- `oopt optical-module <name> disable`
+
+### oopt port
+
+- `oopt port <name> breakout-mode`
+  - `oopt port <name> breakout-mode channel-speed [SPEED_100GB|SPEED_10GB|SPEED_40GB|SPEED_50GB|SPEED_25GB]`
+  - `oopt port <name> breakout-mode num-channels <number of channels>`
