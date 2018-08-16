@@ -31,7 +31,7 @@ Also, you need to set the correct time to make TLS work properly. Setting up NTP
 $ date -s ‘Aug 15 19:00 2018’
 ```
 
-> note: that ‘date’ command uses UTC by default. 
+> note: `date` command uses UTC by default. 
 
 After setting IP address and time, we will start [minikube](https://github.com/kubernetes/minikube).
 minikube is a tool to run single node Kubernetes.
@@ -103,9 +103,9 @@ In OOPTOS, we have 3 components to configure. `optical-module`, `port` and `inte
 
 `interface` means client side interface. By default, it has 1 to 1 mapping to `port` but when we configure breakout setting for a port, multiple interfaces will be mapped to 1 port.
 
-To show how these components are configured, you can use oopt optical-module, port, interface command individually.
+Let's start from `optical-module` configuration.
 
-Initial configuration of optial-module looks like this.
+Initial configuration of `optical-module` looks like this.
 
 ```
 $ oopt optical-module
@@ -203,8 +203,7 @@ $ oopt opt Opt1 state
 
 > note : you do not need to type whole command name when the prefix is unique among all commands. The example above uses `opt` which is equivalent to typing `optical-module`.
 
-It will take around 1 minute to boot up the line side module.
-
+Please wait until the `operation-status` goes to `STATE_READY`
 
 Here is the sequence of `operation-status`.
 
@@ -219,9 +218,24 @@ Here is the sequence of `operation-status`.
 5. `STATE_READY`
     - the link is ready
 
+After the state goes to `STATE_READY`, check `sync_error` field is `false` and `post-fec-ber` field is `0.000000e+00`.
+
+If this is not the case, the link is not properly working.
+There are many possible reasons for this including the physical optical link status.
+See [here]() for details.
+
 ### TIPs
 
-#### `jq`
+#### - link is not synced or not error-free ( post FEC BER is not 0 )
+
+There are many possible reasons for this.
+Following may solve the issue.
+
+1. try loopback
+2. unplug and plug in the optical fiber
+3. toggle PRBS or LOSI setting
+
+#### - `jq`
 
 The output of oopt is formatted in the sequence of json.
 You can use [jq]( https://stedolan.github.io/jq/ ) to format the output as you like.
