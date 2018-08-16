@@ -241,7 +241,77 @@ $ oopt opt Opt1 modulation-type DP_16QAM
 $ oopt commit
 ```
 
-For the complete oopt command see [[oopt user manual|oopt user manual]]
+When using `DP_16QAM` modulation ( which is default setting ), the link capacity is 200Gbps.
+You can see two channel `A` and `B` in the state output above.
+Both channels are 100Gbps (total 200Gbps) and connected to Broadcom ASIC's 100GbE port respectively (using 2 client port inside the box).
+
+When using `DP_QPSK` modulation, the link capacity is 100Gbps.
+Only channel `A` is available in this mode.
+
+For the complete `oopt` command see [[oopt user manual|oopt user manual]]
+
+Next, we need to connect a client interface to an optical module to make traffic flow.
+
+Suppose you have connected your switch or router and `Port1` with 100GbE QPSK28 transceivers.
+
+Let's check the `Port1` configuration.
+
+```
+$ oopt port Port1
+{
+   "breakout-mode": {
+      "config": {
+         "channel-speed": "SPEED_100GB",
+         "num-channels": 1
+      }
+   },
+   "config": {
+      "name": "Port1"
+   },
+   "name": "Port1"
+}
+```
+
+As you can see, every port is configured as a 100GbE port by default.
+The corresponding interface for `Port1` is `Ethernet1`.
+
+Let's see `Ethernet1` state.
+
+```
+$ oopt interface Ethernet1 state
+{
+   "config": {
+      "mtu": 1500,
+      "name": "Ethernet1"
+   },
+   "name": "Ethernet1",
+   "state": {
+      "admin-status": "DOWN",
+      "oper-status": "UP"
+   }
+}
+```
+
+check `oper-status` is `UP`.
+
+If it is `DOWN`, the client port is not correctly working.
+Please check the client link connection.
+
+You don't need to care about `admin-status` for now.
+
+Next, we connect this Ethernet1 interface to Opt1's channel A.
+
+```
+$ oopt interface Ethernet1 optical-module-connection optical-module name Opt1
+$ oopt interface Ethernet1 optical-module-connection optical-module channel A
+$ oopt interface Ethernet1 optical-module-connection id 1000
+$ oopt commit
+```
+
+Adding to specifying the optical-module, we also need to assign `id` for the connection.
+Internally this `id` is used for VLAN ID to tag the traffic from client interfaces when going out from the optical module. In this way, OOPTOS can support multiplexing multiple client interfaces into one optical module.
+
+Now you are ready to forward the traffic. Please make sure you do the same setting for Cassini at the opposite end of the fiber link.
 
 ### TIPs
 
