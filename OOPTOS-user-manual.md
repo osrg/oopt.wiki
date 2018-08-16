@@ -243,7 +243,7 @@ $ oopt commit
 
 When using `DP_16QAM` modulation ( which is default setting ), the link capacity is 200Gbps.
 You can see two channel `A` and `B` in the state output above.
-Both channels are 100Gbps (total 200Gbps) and connected to Broadcom ASIC's 100GbE port respectively (using 2 client port inside the box).
+Both channels are 100Gbps (total 200Gbps) and connected to Broadcom ASIC's 100GbE port respectively (using 2 client ports inside the box).
 
 When using `DP_QPSK` modulation, the link capacity is 100Gbps.
 Only channel `A` is available in this mode.
