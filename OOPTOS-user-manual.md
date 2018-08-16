@@ -1,0 +1,223 @@
+# OOPTOS
+
+OOPTOS is a network OS for Open Optical Packet Transponder ([OOPT](https://oopt.telecominfraproject.com/)).
+Current supported platform is Edge-core Cassini.
+
+OOPTOS uses many OSS internally. It uses [ONL](https://opennetlinux.org/) for base OS, [SONiC]( http://azure.github.io/SONiC/) for Ethernet ASIC management, and [Kubernetes](https://kubernetes.io/) for container orchestration.
+
+The ultimate goal of OOPTOS is to get merged into SONiC. After this get achieved, SONiC can support not only datacenter switches but also optical transponder.
+
+## Getting started
+
+### Installation
+
+OOPTOS can be installed via [ONIE](http://onie.org/)
+Refer to [ONIE user guide]( https://opencomputeproject.github.io/onie/user-guide/index.html ) how to use ONIE to install NOS.
+
+### login info
+
+After successful installation, OOPTOS will be booted automatically and login prompt will be shown. Use following account to log in.
+
+user : root
+password : x1
+
+### setup the system
+
+You need to assign IP address to ma1 interface and set default gateway.
+The internet connection is not mandatory.
+
+Also, you need to set correct time to make TLS work properly. Setting up NTP is also recommended.
+
+```
+$ date -s ‘Aug 15 19:00 2018’
+```
+
+note: that ‘date’ command uses UTC by default. 
+After setting IP address and time, we will start [minikube](https://github.com/kubernetes/minikube).
+minikube is a tool to run single node Kubernetes.
+
+```
+$ systemctl start minikube
+```
+
+note: if starting minikube fails, you can use systemctl and journalctl to debug
+
+Kubernetes(k8s) is container orchestration system. Most of the key components of OOPTOS runs in a container, and its life cycle is managed by k8s.
+
+k8s can be configured by kubectl cli. You can check k8s is properly running by
+
+```
+$ kubectl get node
+NAME       STATUS    ROLES     AGE       VERSION
+minikube   Ready     master        16d       v1.11.0
+```
+
+note: refer to https://kubernetes.io/docs/reference/kubectl/overview/ for kubectl details
+
+After you check k8s is running, start OOPTOS system by
+
+```
+$ systemctl start oopt
+```
+
+This will boot up key components of OOPTOS.
+You can check what are booted by
+
+```
+$ kubectl get pods
+NAME        READY     STATUS    RESTARTS   AGE
+ofdpa         1/1             Running    0                    1m
+redis          1/1             Running    0                    1m
+sonic          7/7            Running    0                     1m
+transyncd   1/1            Running    0                     1m
+```
+
+note: ofdpa pod is running [OF-DPA]( https://github.com/Broadcom-Switch/of-dpa ) agent to manage Broadcom ASIC,
+sonic pod is running SONiC agents,
+redis pod is running [Redis](https://redis.io/) database,
+transyncd pod is running transyncd agent to manage transport devices
+
+Now, you are ready to use OOPTOS. 
+
+You don’t need to explicitly shutdown the system before powering off. You can just power off the switch after executing
+
+```
+$ shutdown -h now
+```
+
+If you want to shut down only OOPTOS system, you can do that by
+
+```
+$ systemctl stop oopt
+```
+
+Next, we will dive into how to configure OOPTOS. We use oopt command for that.
+
+### system configuration
+
+oopt is a CLI tool to configure OOPTOS.
+
+In OOPTOS, we have 3 components to configure. optical-module, port and interface.
+optical-module is line side interface. Cassini has 8 optical modules.
+port is client side physical port. Cassini has 16 client ports
+
+interface is client side interface. By default, it has 1 to 1 mapping to port but when we configure breakout setting for a port, multiple interfaces will be mapped to 1 port.
+
+To show how these components are configured, you can use oopt optical-module, port, interface command individually.
+
+Initial configuration of optial-module looks like this.
+
+```
+$ oopt optical-module
+{
+   "config": {
+      "name": "Opt3"
+   },
+   "name": "Opt3"
+}
+{
+   "config": {
+      "name": "Opt4"
+   },
+   "name": "Opt4"
+}
+{
+   "config": {
+      "name": "Opt5"
+   },
+   "name": "Opt5"
+}
+{
+   "config": {
+      "name": "Opt6"
+   },
+   "name": "Opt6"
+}
+{
+   "config": {
+      "name": "Opt7"
+   },
+   "name": "Opt7"
+}
+{
+   "config": {
+      "name": "Opt8"
+   },
+   "name": "Opt8"
+}
+{
+   "config": {
+      "name": "Opt1"
+   },
+   "name": "Opt1"
+}
+{
+   "config": {
+      "name": "Opt2"
+   },
+   "name": "Opt2"
+}
+```
+
+The index starts from 1. Opt1 corresponds to the leftmost line slot.
+
+Suppose you inserted PIU and CFP2 transceiver into Opt1. OOPTOS will automatically detect the existence of both PIU and CFP2 transceiver and start booting it.
+
+Let’s check the status of Opt1.
+
+```
+$ oopt opt Opt1 state
+{
+   "config": {
+      "name": "Opt1"
+   },
+   "name": "Opt1",
+   "optical-module-rms": {
+      "state": {
+         "xi": 73,
+         "xq": 70,
+         "yi": 70,
+         "yq": 64
+      }
+   },
+   "state": {
+      "channel-stats": {
+         "A": {
+            "hd-fec-ber": "4.310749e-07",
+            "name": "A",
+            "post-fec-ber": "0.000000e+00",
+            "sd-fec-ber": "7.797305e-03"
+         },
+         "B": {
+            "hd-fec-ber": "4.395004e-07",
+            "name": "B",
+            "post-fec-ber": "0.000000e+00",
+            "sd-fec-ber": "7.803342e-03"
+         }
+      },
+      "operation-status": "STATE_READY",
+      "sync-error": false
+   }
+}
+```
+
+> note : you do not need to type whole command name when the prefix is unique among all commands. Here uses ‘opt’ which is equal to ‘optical-module’ 
+
+The output may differ 
+
+The output is formatted in sequence of json.
+You can use [jq]( https://stedolan.github.io/jq/ ) to format the output as you like.
+
+```
+$ apt update
+$ apt install -qy jq
+$ oopt  opt | jq -r .name
+Opt8
+Opt1
+Opt2
+Opt3
+Opt4
+Opt5
+Opt6
+Opt7
+```
