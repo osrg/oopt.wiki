@@ -97,11 +97,11 @@ Next, we will dive into how to configure OOPTOS. We use oopt command for that.
 
 oopt is a CLI tool to configure OOPTOS.
 
-In OOPTOS, we have 3 components to configure. optical-module, port and interface.
-optical-module is line side interface. Cassini has 8 optical modules.
-port is client side physical port. Cassini has 16 client ports
+In OOPTOS, we have 3 components to configure. `optical-module`, `port` and `interface`.
+`optical-module` means line side interface. Cassini has 8 optical modules.
+`port` means client side physical port. Cassini has 16 client ports.
 
-interface is client side interface. By default, it has 1 to 1 mapping to port but when we configure breakout setting for a port, multiple interfaces will be mapped to 1 port.
+`interface` means client side interface. By default, it has 1 to 1 mapping to `port` but when we configure breakout setting for a port, multiple interfaces will be mapped to 1 port.
 
 To show how these components are configured, you can use oopt optical-module, port, interface command individually.
 
@@ -161,7 +161,7 @@ $ oopt optical-module
 
 The index starts from 1. Opt1 corresponds to the leftmost line slot.
 
-Suppose you inserted PIU and CFP2 transceiver into Opt1. OOPTOS will automatically detect the existence of both PIU and CFP2 transceiver and start booting it.
+Suppose you inserted PIU and CFP2 transceiver into Opt1. OOPTOS will automatically detect the existence of both PIU and CFP2 transceiver and start booting it by default setting.
 
 Let’s check the status of Opt1.
 
@@ -201,11 +201,29 @@ $ oopt opt Opt1 state
 }
 ```
 
-> note : you do not need to type whole command name when the prefix is unique among all commands. Here uses ‘opt’ which is equal to ‘optical-module’ 
+> note : you do not need to type whole command name when the prefix is unique among all commands. The example above uses `opt` which is equivalent to typing `optical-module`.
 
-The output may differ 
+It will take around 1 minute to boot up the line side module.
 
-The output is formatted in sequence of json.
+
+Here is the sequence of `operation-status`.
+
+1. `STATE_DOWN`
+    - PIU or CFP2 transceiver is not plugged in or the module is disabled by admin.
+2. `STATE_BOOTING_TOP_HALF` 
+    - initialization stage ( this stage would take around 1 minute )
+3. `STATE_WAITING_RX_SIGNAL` 
+    - waiting RX signal
+4. `STATE_BOOTING_BOTTOM_HALF`
+    - final adjustment including optimization
+5. `STATE_READY`
+    - the link is ready
+
+### TIPs
+
+#### `jq`
+
+The output of oopt is formatted in the sequence of json.
 You can use [jq]( https://stedolan.github.io/jq/ ) to format the output as you like.
 
 ```
