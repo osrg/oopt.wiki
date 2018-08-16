@@ -128,25 +128,39 @@ adding configuration arguments.
 $ oopt optical-module Opt1 modulation-type DP_16QAM
 ```
 
+Following is a complete list of all configuration commands.
+
+You can also use `-h` option to show help messages.
+
+
 ### oopt optical-module
 
 - `oopt optical-module <name> state`
+
   show state of the optical module
+
 - `oopt optical-module <name> frequency`
   - `oopt optical-module <name> frequency channel <channel number>`
+
     set frequency channel. see the datasheet of the transceiver for the mapping of the channel number and the actual frequency 
   - `oopt optical-module <name> frequency grid [GRID_50GHZ|GRID_33GHZ|GRID_25GHZ|GRID_100GHZ]`
+
     set frequency grid.
 - `oopt optical-module <name> modulation-type [DP_QPSK|DP_16QAM]`
+
   set modulation type. `DP_QPSK` can handle 1x100GbE, `DP_16QAM` can handle 2x100GbE.
 - `oopt optical-module <name> prbs [on|off]`
+
   enable/disable line side PRBS. When PRBS is on, the link between Ethernet ASIC and optical-module gets down.
   You may only turn on PRBS when you want to test the optical fiber link.
 - `oopt optical-module <name> losi [on|off]`
+
   enable/disable hardware level loss of signal detection(LOSI). Normally, this is not needed to enabled because `transyncd` (software) is periodically checking the link state. Turn on only when you know what you are doing.
 - `oopt optical-module <name> enable`
+
   enable this optical module.
 - `oopt optical-module <name> disable`
+
   disable this optical module.
 
 ### oopt port
@@ -155,6 +169,7 @@ $ oopt optical-module Opt1 modulation-type DP_16QAM
   - `oopt port <name> breakout-mode channel-speed [SPEED_100GB|SPEED_10GB|SPEED_40GB|SPEED_50GB|SPEED_25GB]`
   - `oopt port <name> breakout-mode num-channels [1|4]`
 - `oopt port <name> description <description message>`
+
   set operational description message for the port
 
 ### oopt interface
@@ -165,15 +180,21 @@ $ oopt optical-module Opt1 modulation-type DP_16QAM
 
   - `oopt interface <name> optical-module-connection optical-module name <optical-module-name>`
   - `oopt interface <name> optical-module-connection optical-module channel [A|B]`
+
     configure which channel `A` or `B` to connnect.
+
     When the optical module is configured to use `DP_QPSK`, only `A` channel is valid.
   - `oopt interface <name> optical-module-connection id <id>`
+  
     `<id>` must be greater than 100 and lower than 4000
   - `oopt interface <name> optical-module-connection clear`
+    
     clears optical module connection
 
 - `oopt interface <name> description <description message>`
+  
   set operational description message for the interface
 
 - `oopt interface <name> state`
+  
   show state of the interface
