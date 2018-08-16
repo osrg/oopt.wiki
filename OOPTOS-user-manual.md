@@ -224,6 +224,25 @@ If this is not the case, the link is not properly working.
 There are many possible reasons for this including the physical optical link status.
 See [here](https://github.com/osrg/oopt/wiki/OOPTOS-user-manual#--link-is-not-synced-or-not-error-free--post-fec-ber-is-not-0-) for details.
 
+You can change the frequency by
+
+```
+$ oopt opt Opt1 frequency grid GRID_50GHZ
+$ oopt opt Opt1 frequency channel 10
+$ oopt commit
+```
+
+You need to execute `oopt commit` to reflect the changes to the hardware.
+
+You can change the modulation type by
+
+```
+$ oopt opt Opt1 modulation-type DP_16QAM
+$ oopt commit
+```
+
+For the complete oopt command see [oopt user manual|oopt user manual]
+
 ### TIPs
 
 #### - link is not synced or not error-free ( post FEC BER is not 0 )
