@@ -13,7 +13,7 @@ The ultimate goal of OOPTOS is to get merged into SONiC. After this get achieved
 
 OOPTOS can be installed via [ONIE](http://onie.org/).
 
-You can download the onie-installer of OOPTOS from [here](https://github.com/osrg/oopt/releases).
+You can download the `onie-installer` of OOPTOS from [here](https://github.com/osrg/oopt/releases).
 
 Refer to [ONIE user guide]( https://opencomputeproject.github.io/onie/user-guide/index.html ) how to use ONIE to install NOS.
 
