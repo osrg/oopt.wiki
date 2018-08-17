@@ -155,7 +155,7 @@ You can also use `-h` option to show help messages.
   You may only turn on PRBS when you want to test the optical fiber link.
 - `oopt optical-module <name> losi [on|off]`
 
-  enable/disable hardware level loss of signal detection(LOSI). Normally, this is not needed to enabled because `transyncd` (software) is periodically checking the link state. Turn on only when you know what you are doing.
+  enable/disable hardware level loss of signal detection(LOSI). Normally, you don't need to enable this because `transyncd` (software) is periodically checking the link state. Turn on only when you know what you are doing.
 - `oopt optical-module <name> enable`
 
   enable this optical module.
