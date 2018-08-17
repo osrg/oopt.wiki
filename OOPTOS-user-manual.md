@@ -25,7 +25,8 @@ user : root, password : x1
 
 ### setup the system
 
-You need to assign IP address to ma1 interface and set default gateway.
+You need to assign an IP address to `ma1` interface and set the default gateway.
+By default, DHCP is enabled for `ma1` interface. Modify `/etc/network/interfaces` as you like.
 The internet connection is not mandatory.
 
 Also, you need to set the correct time to make TLS work properly. Setting up NTP is also recommended.
