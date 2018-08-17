@@ -13,7 +13,7 @@ transyncd                                     latest              0b4528f6ce7a  
 transyncd                                     origin              0b4528f6ce7a        39 hours ago        138MB
 ```
 
-#### 2. prepare `Dockerfile` with the follwing contents to build container image with updated libaco.so
+#### 2. prepare `Dockerfile` with the following contents to build container image with updated libaco.so
 
 ```dockerfile
 FROM transyncd:origin
