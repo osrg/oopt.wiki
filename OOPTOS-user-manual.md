@@ -44,7 +44,7 @@ minikube is a tool to run single node Kubernetes.
 $ systemctl start minikube
 ```
 
-> note: if starting minikube fails, you can use `systemctl` and `journalctl` command to debug. Most of the case, the reason of failure is IP address and time setting.
+> note: if starting minikube fails, you can use `systemctl` and `journalctl` command to debug. Most of the case, the reason for the failure is IP address and time setting. Removing garbage files by executing `minikube delete` could also fix the issue.
 
 Kubernetes(k8s) is container orchestration system. Most of the key components of OOPTOS runs in a container, and its lifecycle is managed by k8s.
 
