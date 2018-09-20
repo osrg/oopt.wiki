@@ -29,10 +29,10 @@ $ cat /etc/tai/mux/static.json
     "2": "libtai-nel.so",
     "3": "libtai-nel.so",
     "4": "libtai-nel.so",
-    "5": "libtai-ac400.so",
-    "6": "libtai-ac400.so",
-    "7": "libtai-ac400.so",
-    "8": "libtai-ac400.so"
+    "5": "libtai-ac200.so",
+    "6": "libtai-ac200.so",
+    "7": "libtai-ac200.so",
+    "8": "libtai-ac200.so"
 }
 ```
 
