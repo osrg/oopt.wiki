@@ -17,7 +17,7 @@ transyncd                                     origin              0b4528f6ce7a  
 
 ```dockerfile
 FROM transyncd:origin
-COPY libaco-oclaro.so /lib/x86-64-linux-gnu/
+COPY libaco-oclaro.so /lib/x86_64-linux-gnu/
 ```
 
 #### 3. put the updated libaco.so in the same directory as `Dockerfile`
@@ -27,7 +27,7 @@ $ ls
 Dockerfile libaco-oclaro.so
 $ cat Dockerfile
 FROM transyncd:origin
-COPY libaco-oclaro.so /lib/x86-64-linux-gnu/
+COPY libaco-oclaro.so /lib/x86_64-linux-gnu/
 ```
 
 #### 4. run docker build
