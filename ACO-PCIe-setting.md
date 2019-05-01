@@ -47,8 +47,8 @@ Create device files which correspond to each devices.
 
 ```bash
 $ mknod /dev/dsp0 c 125 0
-$ mknod /dev/dsp1 c 125 0
-$ mknod /dev/dsp2 c 125 0
+$ mknod /dev/dsp1 c 125 1
+$ mknod /dev/dsp2 c 125 2
 ```
 
 Edit `/etc/tai/nel/config.json` to use PCIe access.
